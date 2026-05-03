@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrendHoek – Keukens & Woningrenovatie Antwerpen</title>
+<meta name="description" content="TrendHoek is uw specialist in keukeninstallaties en totaalrenovaties in Antwerpen. Van afbraak tot perfecte afwerking. Bel 0466 15 87 67.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #111111;
+  --bg2: #181818;
+  --bg3: #1f1f1f;
+  --card: #1a1a1a;
+  --border: rgba(255,255,255,0.07);
+  --white: #ffffff;
+  --off-white: #e8e8e8;
+  --muted: #888888;
+  --muted2: #555555;
+  --orange: #ff7a00;
+  --orange-dark: #d96500;
+  --orange-glow: rgba(255,122,0,0.18);
+  --orange-grad: linear-gradient(135deg, #ff7a00, #ff9a3c);
+  --transition: 0.32s cubic-bezier(0.4,0,0.2,1);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --shadow-card: 0 4px 32px rgba(0,0,0,0.45);
+  --shadow-orange: 0 8px 36px rgba(255,122,0,0.32);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--off-white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1,h2,h3,h4,h5 {
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+a { text-decoration: none; color: inherit; }
+
+.container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 30px;
+  border-radius: 50px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.btn-orange {
+  background: var(--orange-grad);
+  color: var(--white);
+  box-shadow: var(--shadow-orange);
+}
+.btn-orange:hover { transform: translateY(-3px); box-shadow: 0 14px 44px rgba(255,122,0,0.45); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--white);
+  border: 1.5px solid rgba(255,255,255,0.25);
+}
+.btn-ghost:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+
+.btn-dark {
+  background: var(--white);
+  color: var(--bg);
+  font-weight: 800;
+}
+.btn-dark:hover { background: var(--off-white); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255,255,255,0.15); }
+
+.btn-wa {
+  background: linear-gradient(135deg,#25d366,#128c7e);
+  color: var(--white);
+  box-shadow: 0 8px 32px rgba(37,211,102,0.28);
+}
+.btn-wa:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(37,211,102,0.42); }
+
+/* ── LABEL PILL ── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,122,0,0.12);
+  color: var(--orange);
+  border: 1px solid rgba(255,122,0,0.25);
+  border-radius: 50px;
+  padding: 6px 16px;
+  font-size: 0.76rem;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+/* ── REVEAL ANIMATIONS ── */
+.reveal, .reveal-l, .reveal-r {
+  opacity: 0;
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal { transform: translateY(36px); }
+.reveal-l { transform: translateX(-44px); }
+.reveal-r { transform: translateX(44px); }
+.reveal.on, .reveal-l.on, .reveal-r.on { opacity: 1; transform: none; }
+
+/* ════════════════════════
+   NAVBAR
+════════════════════════ */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 22px 0;
+  transition: all 0.4s ease;
+}
+#navbar.stuck {
+  background: rgba(14,14,14,0.96);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+}
+.nav-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.nav-logo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 1.35rem;
+  color: var(--white);
+  letter-spacing: -0.02em;
+}
+.nav-logo span { color: var(--orange); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+}
+.nav-links a {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.65);
+  transition: var(--transition);
+  font-family: 'Montserrat', sans-serif;
+}
+.nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.06); }
+.ham {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.ham span {
+  display: block;
+  width: 24px; height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+.ham.x span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+.ham.x span:nth-child(2) { opacity: 0; }
+.ham.x span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+.mob-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0a0a0a;
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.mob-menu.open { display: flex; opacity: 1; pointer-events: all; }
+.mob-menu a {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--white);
+  padding: 12px 40px;
+  border-radius: 12px;
+  transition: var(--transition);
+}
+.mob-menu a:hover { color: var(--orange); }
+.mob-btns { margin-top: 28px; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+
+/* ════════════════════════
+   HERO
+════════════════════════ */
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(105deg, rgba(10,10,10,0.92) 0%, rgba(20,15,5,0.75) 55%, rgba(0,0,0,0.65) 100%),
+    url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1800&q=80') center/cover no-repeat;
+}
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 140px;
+}
+.hero-line {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,122,0,0.4), transparent);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 160px 0 100px;
+  max-width: 800px;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,122,0,0.1);
+  border: 1px solid rgba(255,122,0,0.22);
+  border-radius: 50px;
+  padding: 8px 20px;
+  margin-bottom: 28px;
+  color: rgba(255,200,130,0.9);
+  font-size: 0.82rem;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  animation: fadeUp 0.8s ease both;
+}
+.hero-dot {
+  width: 7px; height: 7px;
+  background: var(--orange);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(255,122,0,0.3);
+  animation: pulse 2.2s infinite;
+}
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 0 3px rgba(255,122,0,0.3); }
+  50% { box-shadow: 0 0 0 8px rgba(255,122,0,0.08); }
+}
+.hero-h1 {
+  font-size: clamp(2.4rem,5.5vw,4.2rem);
+  color: var(--white);
+  font-weight: 900;
+  margin-bottom: 22px;
+  animation: fadeUp 0.8s 0.12s ease both;
+  letter-spacing: -0.02em;
+}
+.hero-h1 .hl {
+  background: var(--orange-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.65);
+  max-width: 540px;
+  margin-bottom: 40px;
+  line-height: 1.75;
+  animation: fadeUp 0.8s 0.24s ease both;
+}
+.hero-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 60px;
+  animation: fadeUp 0.8s 0.36s ease both;
+}
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  animation: fadeUp 0.8s 0.48s ease both;
+}
+.hstat-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1;
+}
+.hstat-num span { color: var(--orange); }
+.hstat-label { font-size: 0.8rem; color: rgba(255,255,255,0.45); margin-top: 5px; font-weight: 500; }
+.hstat-div { width: 1px; background: rgba(255,255,255,0.1); align-self: stretch; }
+.hero-scroll-hint {
+  position: absolute;
+  bottom: 34px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.3);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: fadeUp 1s 0.7s ease both;
+}
+.scroll-w {
+  width: 22px; height: 36px;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 11px;
+  display: flex; justify-content: center; padding-top: 6px;
+}
+.scroll-d {
+  width: 3px; height: 3px;
+  background: rgba(255,122,0,0.7);
+  border-radius: 50%;
+  animation: sd 1.9s ease infinite;
+}
+@keyframes sd { 0%{transform:translateY(0);opacity:1} 100%{transform:translateY(14px);opacity:0} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(26px)} to{opacity:1;transform:none} }
+
+/* ════════════════════════
+   SERVICES
+════════════════════════ */
+#diensten {
+  padding: 110px 0;
+  background: var(--bg2);
+  position: relative;
+}
+#diensten::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg,transparent,rgba(255,122,0,0.25),transparent);
+}
+.sec-head { text-align: center; margin-bottom: 64px; }
+.sec-head h2 { font-size: clamp(1.9rem,3.2vw,2.8rem); color: var(--white); margin-bottom: 14px; letter-spacing: -0.02em; }
+.sec-head p { color: var(--muted); max-width: 500px; margin: 0 auto; font-size: 0.98rem; }
+.srv-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+.srv-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 38px 32px;
+  transition: all 0.38s cubic-bezier(0.4,0,0.2,1);
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+.srv-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg,rgba(255,122,0,0.06),transparent);
+  opacity: 0;
+  transition: opacity 0.38s;
+}
+.srv-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0; height: 2px;
+  background: var(--orange-grad);
+  transform: scaleX(0);
+  transition: transform 0.38s;
+}
+.srv-card:hover { transform: translateY(-7px); border-color: rgba(255,122,0,0.22); box-shadow: var(--shadow-card); }
+.srv-card:hover::after { opacity: 1; }
+.srv-card:hover::before { transform: scaleX(1); }
+.srv-ico {
+  width: 56px; height: 56px;
+  background: rgba(255,122,0,0.1);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 22px;
+  transition: var(--transition);
+}
+.srv-card:hover .srv-ico { background: var(--orange-grad); }
+.srv-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+.srv-card p { font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+
+/* ════════════════════════
+   ABOUT
+════════════════════════ */
+#over-ons {
+  padding: 110px 0;
+  background: var(--bg);
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 56px;
+  align-items: center;
+}
+.about-img-wrap { position: relative; }
+.about-img {
+  width: 85%;
+  margin: 0 auto;
+  border-radius: var(--radius);
+  aspect-ratio: 3/2;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.35);
+}
+.about-badge {
+  position: absolute;
+  bottom: -20px; right: -20px;
+  background: var(--orange-grad);
+  border-radius: 18px;
+  padding: 20px 24px;
+  box-shadow: var(--shadow-orange);
+  z-index: 2;
+}
+.about-badge .big { font-family: 'Montserrat',sans-serif; font-size: 2.2rem; font-weight: 900; color: #fff; line-height: 1; }
+.about-badge .lab { font-size: 0.78rem; font-weight: 600; color: rgba(255,255,255,0.8); margin-top: 4px; }
+.about-tag {
+  position: absolute;
+  top: 24px; left: -18px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.84rem;
+  color: var(--white);
+  box-shadow: var(--shadow-card);
+}
+.about-tag span { color: var(--orange); }
+.about-content h2 { font-size: clamp(1.8rem,2.8vw,2.6rem); color: var(--white); margin-bottom: 18px; letter-spacing: -0.02em; }
+.about-content p { color: var(--muted); margin-bottom: 16px; line-height: 1.8; font-size: 0.97rem; }
+.about-feats {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.af {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+.af:hover { border-color: rgba(255,122,0,0.25); background: rgba(255,122,0,0.04); }
+.af-ico {
+  width: 34px; height: 34px;
+  background: rgba(255,122,0,0.12);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.af strong { display: block; font-family: 'Montserrat',sans-serif; font-weight: 700; font-size: 0.86rem; color: var(--white); }
+.af span { font-size: 0.76rem; color: var(--muted); }
+
+/* ════════════════════════
+   PROJECTS
+════════════════════════ */
+#projecten {
+  padding: 110px 0;
+  background: var(--bg2);
+  position: relative;
+}
+#projecten::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg,transparent,rgba(255,122,0,0.2),transparent);
+}
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+.proj-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  background: var(--bg3);
+}
+.proj-card img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+}
+.proj-card:hover img { transform: scale(1.07); }
+.proj-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.15) 60%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 28px;
+  transition: var(--transition);
+}
+.proj-cat {
+  font-size: 0.72rem;
+  font-family: 'Montserrat',sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 6px;
+}
+.proj-title {
+  font-family: 'Montserrat',sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--white);
+}
+.proj-arrow {
+  position: absolute;
+  top: 20px; right: 20px;
+  width: 38px; height: 38px;
+  background: var(--orange-grad);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-orange);
+}
+.proj-card:hover .proj-arrow { opacity: 1; transform: scale(1); }
+.proj-featured {
+  grid-column: span 2;
+}
+.proj-featured img { aspect-ratio: 21/9; }
+
+/* ════════════════════════
+   WHY US
+════════════════════════ */
+#waarom {
+  padding: 110px 0;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+#waarom::before {
+  content: '';
+  position: absolute;
+  top: -120px; right: -120px;
+  width: 550px; height: 550px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,122,0,0.07) 0%, transparent 70%);
+}
+.why-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 80px;
+  align-items: center;
+}
+.why-left h2 { font-size: clamp(1.8rem,3vw,2.7rem); color: var(--white); margin-bottom: 18px; letter-spacing: -0.02em; }
+.why-left p { color: var(--muted); line-height: 1.8; margin-bottom: 32px; font-size: 0.97rem; }
+.why-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.wc {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.wc::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 3px; height: 100%;
+  background: var(--orange-grad);
+  transform: scaleY(0);
+  transition: transform 0.35s;
+  transform-origin: bottom;
+}
+.wc:hover { border-color: rgba(255,122,0,0.2); transform: translateY(-4px); box-shadow: var(--shadow-card); }
+.wc:hover::before { transform: scaleY(1); }
+.wc-ico { font-size: 1.6rem; margin-bottom: 14px; }
+.wc h3 { font-size: 0.98rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+.wc p { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+/* ════════════════════════
+   REVIEWS
+════════════════════════ */
+#reviews {
+  padding: 110px 0;
+  background: var(--bg2);
+}
+.rev-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 22px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+.rev-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px;
+  position: relative;
+  transition: var(--transition);
+  overflow: hidden;
+}
+.rev-card::after {
+  content: '"';
+  position: absolute;
+  top: 16px; right: 24px;
+  font-family: Georgia,serif;
+  font-size: 6rem;
+  color: rgba(255,122,0,0.07);
+  line-height: 1;
+}
+.rev-card:hover { border-color: rgba(255,122,0,0.2); transform: translateY(-4px); box-shadow: var(--shadow-card); }
+.rev-stars { font-size: 1rem; margin-bottom: 14px; }
+.rev-text { font-size: 0.95rem; color: rgba(255,255,255,0.65); line-height: 1.75; font-style: italic; margin-bottom: 24px; }
+.rev-author { display: flex; align-items: center; gap: 12px; }
+.rev-av {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--orange-grad);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Montserrat',sans-serif;
+  font-weight: 800; font-size: 0.9rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+.rev-info strong { display: block; font-family: 'Montserrat',sans-serif; font-size: 0.88rem; font-weight: 700; color: var(--white); }
+.rev-info span { font-size: 0.76rem; color: var(--muted); }
+.rev-summary {
+  text-align: center;
+  margin-bottom: 50px;
+}
+.rev-big { font-family: 'Montserrat',sans-serif; font-size: 4rem; font-weight: 900; background: var(--orange-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; }
+.rev-stars-big { font-size: 1.4rem; margin: 6px 0; }
+.rev-sum-label { font-size: 0.82rem; color: var(--muted); }
+
+/* ════════════════════════
+   CTA BLOCK
+════════════════════════ */
+#cta-block {
+  padding: 110px 0;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+.cta-inner {
+  background: linear-gradient(135deg, #1a1a1a, #0e0e0e);
+  border: 1px solid rgba(255,122,0,0.2);
+  border-radius: 32px;
+  padding: 80px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 80px rgba(0,0,0,0.5);
+}
+.cta-inner::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse, rgba(255,122,0,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-inner h2 { font-size: clamp(1.9rem,4vw,3.2rem); color: var(--white); margin-bottom: 16px; letter-spacing: -0.02em; }
+.cta-inner p { color: var(--muted); font-size: 1.05rem; max-width: 480px; margin: 0 auto 40px; line-height: 1.75; }
+.cta-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; }
+
+/* ════════════════════════
+   CONTACT
+════════════════════════ */
+#contact {
+  padding: 110px 0;
+  background: var(--bg2);
+}
+.cont-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 64px;
+  align-items: start;
+}
+.cont-info h2 { font-size: clamp(1.7rem,2.5vw,2.3rem); color: var(--white); margin-bottom: 14px; letter-spacing: -0.02em; }
+.cont-info > p { color: var(--muted); margin-bottom: 36px; line-height: 1.8; }
+.cont-items { display: flex; flex-direction: column; gap: 20px; margin-bottom: 36px; }
+.ci { display: flex; align-items: flex-start; gap: 14px; }
+.ci-ico {
+  width: 42px; height: 42px;
+  background: rgba(255,122,0,0.1);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+.ci-body strong { display: block; font-family: 'Montserrat',sans-serif; font-weight: 700; font-size: 0.86rem; color: var(--white); margin-bottom: 3px; }
+.ci-body a, .ci-body span { font-size: 0.88rem; color: var(--muted); transition: color 0.2s; }
+.ci-body a:hover { color: var(--orange); }
+.map-box {
+  border-radius: var(--radius);
+  overflow: hidden;
+  height: 190px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+}
+.map-box iframe { width: 100%; height: 100%; border: none; display: block; filter: grayscale(1) invert(1) contrast(0.85); }
+.form-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 44px;
+}
+.form-ttl { font-size: 1.3rem; font-weight: 800; color: var(--white); margin-bottom: 28px; font-family: 'Montserrat',sans-serif; }
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.fg { margin-bottom: 16px; }
+.fg label { display: block; font-size: 0.78rem; font-weight: 700; font-family: 'Montserrat',sans-serif; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+.fg input, .fg textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1.5px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  font-family: 'Inter',sans-serif;
+  font-size: 0.92rem;
+  color: var(--white);
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+  resize: none;
+}
+.fg input::placeholder, .fg textarea::placeholder { color: rgba(255,255,255,0.2); }
+.fg input:focus, .fg textarea:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255,122,0,0.1); }
+.fg textarea { height: 120px; }
+.form-sub { width: 100%; justify-content: center; padding: 15px; font-size: 0.95rem; margin-top: 4px; }
+.form-ok { display: none; text-align: center; padding: 16px; background: rgba(37,211,102,0.08); border: 1px solid rgba(37,211,102,0.18); border-radius: var(--radius-sm); color: #4ade80; font-weight: 600; margin-top: 12px; font-size: 0.88rem; }
+
+/* ════════════════════════
+   FOOTER
+════════════════════════ */
+#footer {
+  background: #0a0a0a;
+  padding: 60px 0 0;
+  border-top: 1px solid var(--border);
+}
+.foot-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--border);
+}
+.foot-brand .logo { font-family: 'Montserrat',sans-serif; font-weight: 900; font-size: 1.2rem; color: var(--white); display: block; margin-bottom: 12px; }
+.foot-brand .logo span { color: var(--orange); }
+.foot-brand p { font-size: 0.84rem; color: var(--muted); line-height: 1.75; margin-bottom: 20px; }
+.foot-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.5);
+  transition: var(--transition);
+}
+.foot-social a:hover { border-color: rgba(255,122,0,0.3); color: var(--orange); }
+.foot-col h4 {
+  font-family: 'Montserrat',sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.foot-col ul a { font-size: 0.86rem; color: rgba(255,255,255,0.4); transition: color 0.2s; }
+.foot-col ul a:hover { color: var(--orange); }
+.foot-ci { display: flex; gap: 10px; margin-bottom: 12px; }
+.foot-ci span:first-child { font-size: 0.9rem; flex-shrink: 0; margin-top: 1px; }
+.foot-ci a, .foot-ci p { font-size: 0.83rem; color: rgba(255,255,255,0.4); margin: 0; line-height: 1.5; transition: color 0.2s; }
+.foot-ci a:hover { color: var(--orange); }
+.foot-bot {
+  padding: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.foot-bot p { font-size: 0.78rem; color: rgba(255,255,255,0.2); }
+.foot-badge {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 0.78rem; color: rgba(255,255,255,0.2);
+}
+.o-dot { width: 7px; height: 7px; background: var(--orange); border-radius: 50%; }
+
+/* ── FLOATING WA ── */
+.wa-fab {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  z-index: 998;
+  width: 58px; height: 58px;
+  background: linear-gradient(135deg,#25d366,#128c7e);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 28px rgba(37,211,102,0.42);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: popIn 0.5s 1.5s ease both;
+}
+.wa-fab:hover { transform: scale(1.12) translateY(-3px); box-shadow: 0 14px 40px rgba(37,211,102,0.55); }
+.wa-fab svg { width: 30px; height: 30px; fill: white; }
+.wa-tip {
+  position: absolute;
+  right: 68px; top: 50%;
+  transform: translateY(-50%);
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--white);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-family: 'Montserrat',sans-serif;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.wa-fab:hover .wa-tip { opacity: 1; }
+@keyframes popIn { from{transform:scale(0);opacity:0} to{transform:scale(1);opacity:1} }
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .about-grid, .why-layout, .cont-grid { gap: 48px; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .srv-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media(max-width:900px){
+  .proj-grid { grid-template-columns: 1fr 1fr; }
+  .proj-featured { grid-column: span 2; }
+  .about-grid, .why-layout { grid-template-columns: 1fr; }
+  .why-left { text-align: center; }
+  .cont-grid { grid-template-columns: 1fr; }
+}
+@media(max-width:768px){
+  .nav-links, .nav-cta > .btn { display: none; }
+  .ham { display: flex; }
+  .hero-stats .hstat-div { display: none; }
+  .rev-grid { grid-template-columns: 1fr; }
+  .proj-grid { grid-template-columns: 1fr; }
+  .proj-featured { grid-column: span 1; }
+  .cta-inner { padding: 48px 28px; }
+  .form-card { padding: 28px 20px; }
+  .f-row { grid-template-columns: 1fr; }
+  .about-feats { grid-template-columns: 1fr; }
+  .why-cards { grid-template-columns: 1fr; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+}
+@media(max-width:520px){
+  .srv-grid { grid-template-columns: 1fr; }
+  .foot-grid { grid-template-columns: 1fr; }
+  .hero-btns .btn { width: 100%; justify-content: center; }
+  .cta-btns .btn { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="container nav-in">
+    <a href="#hero" class="nav-logo">Trend<span>Hoek</span></a>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#over-ons">Over ons</a></li>
+      <li><a href="#diensten">Diensten</a></li>
+      <li><a href="#projecten">Projecten</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta" style="display:flex;align-items:center;gap:10px;">
+      <a href="#contact" class="btn btn-orange" style="padding:10px 22px;font-size:0.82rem;">Offerte aanvragen</a>
+      <button class="ham" id="ham" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <a href="#hero" onclick="closeMob()">Home</a>
+  <a href="#over-ons" onclick="closeMob()">Over ons</a>
+  <a href="#diensten" onclick="closeMob()">Diensten</a>
+  <a href="#projecten" onclick="closeMob()">Projecten</a>
+  <a href="#reviews" onclick="closeMob()">Reviews</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <div class="mob-btns">
+    <a href="tel:0466158767" class="btn btn-orange" onclick="closeMob()">📞 Bel nu: 0466 15 87 67</a>
+    <a href="https://wa.me/32466158767" class="btn btn-wa" target="_blank" onclick="closeMob()">💬 WhatsApp</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-line"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="hero-dot"></span>
+        7/7 &nbsp;•&nbsp; 24 uur beschikbaar &nbsp;•&nbsp; Antwerpen
+      </div>
+      <h1 class="hero-h1">Van keuken tot<br><span class="hl">totaalrenovatie</span> –<br>alles onder één dak</h1>
+      <p class="hero-sub">Vakmanschap, duidelijke afspraken en perfecte afwerking. Van afbraak tot sleutelklare oplevering.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-orange">✦ Vraag offerte aan</a>
+        <a href="https://wa.me/32466158767" target="_blank" class="btn btn-wa">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp ons
+        </a>
+        <a href="tel:0466158767" class="btn btn-ghost">📞 0466 15 87 67</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hstat-num">7<span>/7</span></div>
+          <div class="hstat-label">Altijd bereikbaar</div>
+        </div>
+        <div class="hstat-div"></div>
+        <div>
+          <div class="hstat-num">100<span>%</span></div>
+          <div class="hstat-label">Vaste prijzen</div>
+        </div>
+        <div class="hstat-div"></div>
+        <div>
+          <div class="hstat-num">1<span>×</span></div>
+          <div class="hstat-label">Aanspreekpunt</div>
+        </div>
+        <div class="hstat-div"></div>
+        <div>
+          <div class="hstat-num">A–Z</div>
+          <div class="hstat-label">Volledige service</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-w"><div class="scroll-d"></div></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- DIENSTEN -->
+<section id="diensten">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="pill">⚙️ Onze diensten</div>
+      <h2>Wat bieden wij aan?</h2>
+      <p>Van keukeninstallatie tot volledige woningrenovatie — wij doen het allemaal, van A tot Z.</p>
+    </div>
+    <div class="srv-grid">
+      <div class="srv-card reveal" style="transition-delay:.04s">
+        <div class="srv-ico">🍳</div>
+        <h3>Keukeninstallaties</h3>
+        <p>Volledige plaatsing van uw droomkeuken. Van ontwerp en afbraak tot montage, elektriciteit en afwerking — alles in eigen beheer.</p>
+      </div>
+      <div class="srv-card reveal" style="transition-delay:.09s">
+        <div class="srv-ico">🏠</div>
+        <h3>Totaalrenovaties</h3>
+        <p>Complete renovatie van uw woning of appartement. Wij coördineren elk aspect zodat u slechts één aanspreekpunt heeft.</p>
+      </div>
+      <div class="srv-card reveal" style="transition-delay:.13s">
+        <div class="srv-ico">⚡</div>
+        <h3>Elektriciteitswerken</h3>
+        <p>Bekwame elektriciens voor nieuwe installaties, aanpassingen en herbekabeling — veilig, conform de normen.</p>
+      </div>
+      <div class="srv-card reveal" style="transition-delay:.17s">
+        <div class="srv-ico">❄️</div>
+        <h3>Airco-installaties</h3>
+        <p>Plaatsing en onderhoud van airconditioning voor uw woning of kantoor. Koel in de zomer, warm in de winter.</p>
+      </div>
+      <div class="srv-card reveal" style="transition-delay:.21s">
+        <div class="srv-ico">🛋️</div>
+        <h3>Meubelmontage</h3>
+        <p>Professionele montage en demontage van kasten, keukens, bedden en andere meubels — snel en zonder beschadigingen.</p>
+      </div>
+      <div class="srv-card reveal" style="transition-delay:.25s">
+        <div class="srv-ico">🔨</div>
+        <h3>Afbraak & Voorbereiding</h3>
+        <p>Alles begint met een goede voorbereiding. Wij verzorgen vakkundige afbraakwerken als startpunt voor uw renovatie.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVER ONS -->
+<section id="over-ons">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal-l">
+        <img
+          src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=700&q=80"
+          alt="TrendHoek renovatiewerk"
+          class="about-img"
+        >
+        <div class="about-badge">
+          <div class="big">A–Z</div>
+          <div class="lab">Volledig ontzorgd</div>
+        </div>
+        <div class="about-tag">✦ <span>Antwerpen</span> & omgeving</div>
+      </div>
+      <div class="about-content reveal-r">
+        <div class="pill">🏗️ Over ons</div>
+        <h2>Uw partner van afbraak tot perfecte afwerking</h2>
+        <p>TrendHoek is uw specialist in keukeninstallaties en totaalrenovaties in Antwerpen en omgeving. Wij nemen de volledige uitvoering op ons — van de eerste afbraak tot de laatste afwerkingslaag.</p>
+        <p>Ons team combineert vakmanschap met transparante communicatie. U heeft altijd <strong style="color:var(--white)">één vast aanspreekpunt</strong>, een duidelijke planning en geen verborgen kosten.</p>
+        <div class="about-feats">
+          <div class="af">
+            <div class="af-ico">✅</div>
+            <div><strong>Volledige service</strong><span>Van afbraak tot afwerking</span></div>
+          </div>
+          <div class="af">
+            <div class="af-ico">🎯</div>
+            <div><strong>Eén aanspreekpunt</strong><span>Geen miscommunicatie</span></div>
+          </div>
+          <div class="af">
+            <div class="af-ico">📅</div>
+            <div><strong>Correcte planning</strong><span>Op tijd, zoals afgesproken</span></div>
+          </div>
+          <div class="af">
+            <div class="af-ico">💶</div>
+            <div><strong>Vaste prijzen</strong><span>Transparant en eerlijk</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTEN -->
+<section id="projecten">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="pill">📸 Portfolio</div>
+      <h2>Onze realisaties</h2>
+      <p>Een selectie van recente projecten — keukens, badkamers en totaalrenovaties in Antwerpen en omgeving.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card proj-featured reveal">
+        <img src="https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=900&q=80" alt="Moderne keuken">
+        <div class="proj-overlay">
+          <div class="proj-cat">Keukeninstallatie</div>
+          <div class="proj-title">Strakke moderne keuken – Antwerpen</div>
+        </div>
+        <div class="proj-arrow">→</div>
+      </div>
+      <div class="proj-card reveal" style="transition-delay:.08s">
+        <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&q=80" alt="Badkamer renovatie">
+        <div class="proj-overlay">
+          <div class="proj-cat">Renovatie</div>
+          <div class="proj-title">Badkamer renovatie</div>
+        </div>
+        <div class="proj-arrow">→</div>
+      </div>
+      <div class="proj-card reveal" style="transition-delay:.13s">
+        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80" alt="Woonkamer renovatie">
+        <div class="proj-overlay">
+          <div class="proj-cat">Totaalrenovatie</div>
+          <div class="proj-title">Woning totaalrenovatie</div>
+        </div>
+        <div class="proj-arrow">→</div>
+      </div>
+      <div class="proj-card reveal" style="transition-delay:.17s">
+        <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?w=600&q=80" alt="Slaapkamer">
+        <div class="proj-overlay">
+          <div class="proj-cat">Meubelmontage</div>
+          <div class="proj-title">Slaapkamerinrichting</div>
+        </div>
+        <div class="proj-arrow">→</div>
+      </div>
+      <div class="proj-card reveal" style="transition-delay:.21s">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Airco installatie">
+        <div class="proj-overlay">
+          <div class="proj-cat">Airco</div>
+          <div class="proj-title">Airco-installatie appartement</div>
+        </div>
+        <div class="proj-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAAROM -->
+<section id="waarom">
+  <div class="container">
+    <div class="why-layout">
+      <div class="why-left reveal-l">
+        <div class="pill">⭐ Waarom TrendHoek?</div>
+        <h2>Kwaliteit die voor zichzelf spreekt</h2>
+        <p>Wij geloven in transparantie, vakmanschap en een persoonlijke aanpak. Dat is waarom onze klanten keer op keer terugkomen.</p>
+        <a href="#contact" class="btn btn-orange">Vraag vrijblijvende offerte →</a>
+      </div>
+      <div class="why-cards reveal-r">
+        <div class="wc">
+          <div class="wc-ico">💬</div>
+          <h3>Duidelijke communicatie</h3>
+          <p>U bent altijd op de hoogte van de voortgang. Geen verrassingen, altijd bereikbaar.</p>
+        </div>
+        <div class="wc">
+          <div class="wc-ico">📋</div>
+          <h3>Correcte planning</h3>
+          <p>Wij werken stipt en respecteren deadlines. Uw project loopt op schema.</p>
+        </div>
+        <div class="wc">
+          <div class="wc-ico">💶</div>
+          <h3>Vaste prijzen</h3>
+          <p>De geoffreerde prijs is de eindprijs. Geen verborgen kosten of onaangename facturen.</p>
+        </div>
+        <div class="wc">
+          <div class="wc-ico">🤝</div>
+          <h3>Één aanspreekpunt</h3>
+          <p>U heeft altijd één vaste contactpersoon die uw project van A tot Z opvolgt.</p>
+        </div>
+        <div class="wc">
+          <div class="wc-ico">🏆</div>
+          <h3>Vakmanschap</h3>
+          <p>Wij doen alleen wat we goed doen — met oog voor detail en hoge afwerkingskwaliteit.</p>
+        </div>
+        <div class="wc">
+          <div class="wc-ico">⚡</div>
+          <h3>Snelle interventie</h3>
+          <p>7/7, 24u beschikbaar. Wij zijn er wanneer u ons nodig heeft.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="pill">💬 Klantreviews</div>
+      <h2>Wat zeggen onze klanten?</h2>
+    </div>
+    <div class="rev-summary reveal">
+      <div class="rev-big">5.0</div>
+      <div class="rev-stars-big">⭐⭐⭐⭐⭐</div>
+      <div class="rev-sum-label">Perfecte score — 100% tevreden klanten</div>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card reveal" style="transition-delay:.06s">
+        <div class="rev-stars">⭐⭐⭐⭐⭐</div>
+        <p class="rev-text">"Eindresultaat is top, alles werd meteen opgelost. Keuken ziet er fantastisch uit, nette afwerking en communicatie was perfect van begin tot einde."</p>
+        <div class="rev-author">
+          <div class="rev-av">KV</div>
+          <div class="rev-info">
+            <strong>Karen V.</strong>
+            <span>Antwerpen — Keukeninstallatie</span>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card reveal" style="transition-delay:.12s">
+        <div class="rev-stars">⭐⭐⭐⭐⭐</div>
+        <p class="rev-text">"Netjes gewerkt, alles volgens afspraak en correcte prijs. Geen verrassingen op de factuur. Zeker aan te bevelen voor iedereen die zijn woning wil renoveren!"</p>
+        <div class="rev-author">
+          <div class="rev-av">TP</div>
+          <div class="rev-info">
+            <strong>Thomas P.</strong>
+            <span>Merksem — Totaalrenovatie</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta-block">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <div class="pill" style="margin-bottom:20px;">🚀 Start uw project</div>
+      <h2>Klaar om jouw woning<br>te transformeren?</h2>
+      <p>Vraag vandaag nog een vrijblijvende offerte aan. Wij reageren snel en denken graag met u mee.</p>
+      <div class="cta-btns">
+        <a href="tel:0466158767" class="btn btn-orange">📞 Bel nu: 0466 15 87 67</a>
+        <a href="https://wa.me/32466158767" target="_blank" class="btn btn-wa">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp ons
+        </a>
+        <a href="#contact" class="btn btn-ghost">Stuur bericht</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="pill">📬 Contact</div>
+      <h2>Neem contact op</h2>
+      <p>Vrijblijvende offerte of gewoon een vraag? Wij reageren snel.</p>
+    </div>
+    <div class="cont-grid">
+      <div class="cont-info reveal-l">
+        <h2>Laten we praten</h2>
+        <p>Heeft u een renovatieproject in gedachten? Contacteer ons voor een vrijblijvende offerte of een snelle vraag via WhatsApp.</p>
+        <div class="cont-items">
+          <div class="ci">
+            <div class="ci-ico">📍</div>
+            <div class="ci-body"><strong>Adres</strong><span>Maaldersstraat 52, 2060 Antwerpen</span></div>
+          </div>
+          <div class="ci">
+            <div class="ci-ico">📞</div>
+            <div class="ci-body"><strong>Telefoon</strong><a href="tel:0466158767">0466 15 87 67</a></div>
+          </div>
+          <div class="ci">
+            <div class="ci-ico">✉️</div>
+            <div class="ci-body"><strong>E-mail</strong><a href="mailto:trendhoek1@gmail.com">trendhoek1@gmail.com</a></div>
+          </div>
+          <div class="ci">
+            <div class="ci-ico">🕐</div>
+            <div class="ci-body"><strong>Beschikbaarheid</strong><span>7/7 – 24 uur geopend</span></div>
+          </div>
+        </div>
+        <div class="map-box">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2498.!2d4.412!3d51.228!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c3f68de7bc9f7b%3A0x0!2sMaaldersstraat%2052%2C%202060%20Antwerpen!5e0!3m2!1snl!2sbe!4v1234567890"
+            allowfullscreen=""
+            loading="lazy"
+            title="TrendHoek locatie"
+          ></iframe>
+        </div>
+      </div>
+      <div class="form-card reveal-r">
+        <div class="form-ttl">✦ Offerte aanvragen</div>
+        <form onsubmit="sendForm(event)">
+          <div class="f-row">
+            <div class="fg">
+              <label>Naam *</label>
+              <input type="text" placeholder="Uw naam" required>
+            </div>
+            <div class="fg">
+              <label>Telefoon *</label>
+              <input type="tel" placeholder="Uw gsm-nummer" required>
+            </div>
+          </div>
+          <div class="fg">
+            <label>E-mail *</label>
+            <input type="email" placeholder="uw@email.be" required>
+          </div>
+          <div class="fg">
+            <label>Bericht *</label>
+            <textarea placeholder="Beschrijf uw project of stel een vraag…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-orange form-sub">Verstuur aanvraag ✦</button>
+          <div class="form-ok" id="formOk">✅ Bedankt! Wij nemen zo snel mogelijk contact op.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="logo">Trend<span>Hoek</span></span>
+        <p>Uw specialist in keukeninstallaties en totaalrenovaties in Antwerpen. Van afbraak tot perfecte afwerking — 7/7 beschikbaar.</p>
+        <div class="foot-social">
+          <a href="https://www.facebook.com/profile.php?id=61586865497073" target="_blank">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook
+          </a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Navigatie</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#over-ons">Over ons</a></li>
+          <li><a href="#diensten">Diensten</a></li>
+          <li><a href="#projecten">Projecten</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Diensten</h4>
+        <ul>
+          <li><a href="#diensten">Keukeninstallaties</a></li>
+          <li><a href="#diensten">Totaalrenovaties</a></li>
+          <li><a href="#diensten">Elektriciteitswerken</a></li>
+          <li><a href="#diensten">Airco-installaties</a></li>
+          <li><a href="#diensten">Meubelmontage</a></li>
+          <li><a href="#diensten">Afbraakwerken</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <div class="foot-ci"><span>📍</span><p>Maaldersstraat 52<br>2060 Antwerpen</p></div>
+        <div class="foot-ci"><span>📞</span><a href="tel:0466158767">0466 15 87 67</a></div>
+        <div class="foot-ci"><span>✉️</span><a href="mailto:trendhoek1@gmail.com">trendhoek1@gmail.com</a></div>
+        <div class="foot-ci"><span>🕐</span><p>7/7 – 24 uur bereikbaar</p></div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <p>© 2025 TrendHoek – Keukens & Woningrenovatie. Alle rechten voorbehouden.</p>
+      <div class="foot-badge"><div class="o-dot"></div> 7/7 bereikbaar</div>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FAB -->
+<a href="https://wa.me/32466158767" class="wa-fab" target="_blank" aria-label="WhatsApp TrendHoek">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  <div class="wa-tip">WhatsApp ons!</div>
+</a>
+
+<script>
+// NAVBAR
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => nav.classList.toggle('stuck', scrollY > 60), {passive:true});
+
+// HAMBURGER
+const ham = document.getElementById('ham');
+const mob = document.getElementById('mobMenu');
+ham.addEventListener('click', () => {
+  ham.classList.toggle('x');
+  mob.classList.toggle('open');
+  document.body.style.overflow = mob.classList.contains('open') ? 'hidden' : '';
+});
+function closeMob() {
+  ham.classList.remove('x');
+  mob.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// REVEAL ON SCROLL
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el => obs.observe(el));
+
+// STAGGER GRIDS
+document.querySelectorAll('.srv-grid,.why-cards,.rev-grid').forEach(g => {
+  [...g.children].forEach((c,i) => { if(!c.style.transitionDelay) c.style.transitionDelay = (i*0.07)+'s'; });
+});
+
+// FORM
+function sendForm(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-sub');
+  btn.textContent = 'Verzenden…';
+  btn.disabled = true;
+  setTimeout(() => {
+    document.getElementById('formOk').style.display = 'block';
+    e.target.reset();
+    btn.textContent = 'Verstuur aanvraag ✦';
+    btn.disabled = false;
+  }, 1200);
+}
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); window.scrollTo({top: t.getBoundingClientRect().top + scrollY - 76, behavior:'smooth'}); }
+  });
+});
+</script>
+</body>
+</html>
